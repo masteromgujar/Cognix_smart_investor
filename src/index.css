@@ -1,0 +1,404 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    min-height: 100vh;
+  }
+  
+  body.dark {
+    @apply bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white;
+  }
+  
+  body.light {
+    @apply bg-gradient-to-br from-gray-50 via-white to-gray-100 text-gray-900;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-lg rounded-xl shadow-xl;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .dark .glass {
+    @apply bg-white/10 border border-white/20;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  }
+  
+  .dark .glass:hover {
+    @apply bg-white/15 border-white/30;
+    box-shadow: 0 12px 48px 0 rgba(31, 38, 135, 0.5);
+    transform: translateY(-2px);
+  }
+  
+  .light .glass {
+    @apply bg-white/80 border border-gray-200 shadow-lg;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+  }
+  
+  .light .glass:hover {
+    @apply bg-white border-gray-300;
+    box-shadow: 0 12px 48px 0 rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .card-hover:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 20px 60px -12px rgba(0, 0, 0, 0.25);
+  }
+  
+  /* Smooth fade-in animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  @keyframes shimmer {
+    0% {
+      background-position: -1000px 0;
+    }
+    100% {
+      background-position: 1000px 0;
+    }
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+  
+  .animate-slide-in {
+    animation: slideIn 0.4s ease-out;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out;
+  }
+  
+  /* Stagger animation delays */
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  
+  /* Button enhancements */
+  .btn-primary {
+    @apply px-6 py-3 rounded-lg font-semibold transition-all duration-300;
+    @apply bg-gradient-to-r from-primary-500 to-primary-600;
+    @apply text-white shadow-lg;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+  
+  .btn-primary:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+  
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.5);
+  }
+  
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-3 rounded-lg font-semibold transition-all duration-300;
+    @apply bg-white/10 text-white border border-white/20;
+  }
+  
+  .btn-secondary:hover {
+    @apply bg-white/20 border-white/30;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.2);
+  }
+  
+  /* Loading skeleton */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.1) 25%,
+      rgba(255, 255, 255, 0.2) 50%,
+      rgba(255, 255, 255, 0.1) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+  
+  .light .skeleton {
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.05) 25%,
+      rgba(0, 0, 0, 0.1) 50%,
+      rgba(0, 0, 0, 0.05) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+  
+  /* Smooth scroll */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Enhanced input focus */
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    ring: 2px;
+    ring-color: rgb(59, 130, 246);
+    ring-opacity: 0.5;
+    transition: all 0.2s;
+  }
+  
+  /* Pulse animation for notifications */
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  /* Gradient text animation */
+  @keyframes gradient-shift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+  
+  .gradient-text {
+    background: linear-gradient(-45deg, #3b82f6, #8b5cf6, #ec4899, #f59e0b);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient-shift 8s ease infinite;
+  }
+  
+  /* Glow effect */
+  .glow {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+  }
+  
+  .glow:hover {
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.8);
+  }
+  
+  /* Smooth transitions for all interactive elements */
+  button, a, input, select, textarea {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  /* Page transition */
+  .page-enter {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  
+  .page-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+  }
+  
+  /* Card hover with glow */
+  .card-glow {
+    transition: all 0.3s ease;
+  }
+  
+  .card-glow:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -10px rgba(59, 130, 246, 0.3);
+  }
+  
+  /* Theme-aware text colors */
+  .text-theme-primary {
+    @apply text-white;
+  }
+  
+  .light .text-theme-primary {
+    @apply text-gray-900;
+  }
+  
+  .text-theme-secondary {
+    @apply text-gray-300;
+  }
+  
+  .light .text-theme-secondary {
+    color: rgb(75 85 99) !important; /* gray-600 */
+  }
+  
+  .text-theme-muted {
+    @apply text-gray-400;
+  }
+  
+  .light .text-theme-muted {
+    color: rgb(107 114 128) !important; /* gray-500 */
+  }
+  
+  .text-theme-accent {
+    @apply text-primary-300;
+  }
+  
+  .light .text-theme-accent {
+    @apply text-primary-600;
+  }
+  
+  /* Theme-aware backgrounds */
+  .bg-theme-hover {
+    @apply hover:bg-white/5;
+  }
+  
+  .light .bg-theme-hover {
+    @apply hover:bg-gray-100;
+  }
+  
+  .bg-theme-active {
+    @apply bg-white/5;
+  }
+  
+  .light .bg-theme-active {
+    @apply bg-gray-100;
+  }
+  
+  /* Override text colors for light mode - using !important to override Tailwind utilities */
+  .light .text-white {
+    color: rgb(17 24 39) !important; /* gray-900 */
+  }
+  
+  .light .text-gray-300 {
+    color: rgb(55 65 81) !important; /* gray-700 */
+  }
+  
+  .light .text-gray-400 {
+    color: rgb(75 85 99) !important; /* gray-600 */
+  }
+  
+  .light .text-gray-500 {
+    color: rgb(75 85 99) !important; /* gray-600 */
+  }
+  
+  .light .text-gray-600 {
+    color: rgb(55 65 81) !important; /* gray-700 */
+  }
+  
+  /* Input fields */
+  .light input,
+  .light textarea,
+  .light select {
+    color: rgb(17 24 39) !important; /* gray-900 */
+    background-color: rgb(255 255 255) !important;
+    border-color: rgb(209 213 219) !important; /* gray-300 */
+  }
+  
+  .light input::placeholder,
+  .light textarea::placeholder {
+    color: rgb(107 114 128) !important; /* gray-500 */
+  }
+  
+  /* Table headers and text */
+  .light th {
+    color: rgb(55 65 81) !important; /* gray-700 */
+  }
+  
+  .light td {
+    color: rgb(31 41 55) !important; /* gray-800 */
+  }
+  
+  /* Hover states for light mode */
+  .light .hover\:text-white:hover {
+    color: rgb(17 24 39) !important; /* gray-900 */
+  }
+  
+  /* Border colors */
+  .light .border-white\/10,
+  .light .border-white\/20 {
+    border-color: rgb(209 213 219) !important; /* gray-300 */
+  }
+  
+  .light .border-white\/5 {
+    border-color: rgb(229 231 235) !important; /* gray-200 */
+  }
+  
+  /* Background overlays */
+  .light .bg-white\/5 {
+    background-color: rgb(243 244 246) !important; /* gray-100 */
+  }
+  
+  .light .bg-white\/10 {
+    background-color: rgb(229 231 235) !important; /* gray-200 */
+  }
+  
+  .light .bg-white\/20 {
+    background-color: rgb(209 213 219) !important; /* gray-300 */
+  }
+  
+  /* Icon colors that should stay visible */
+  .light .text-primary-400 {
+    color: rgb(2 132 199) !important; /* primary-600 */
+  }
+  
+  .light .text-primary-300 {
+    color: rgb(3 105 161) !important; /* primary-700 */
+  }
+}
+
